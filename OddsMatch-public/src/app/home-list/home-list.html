@@ -1,0 +1,40 @@
+<div class="container py-5">
+  <div class="container">
+<!-- IGNORE ---
+    <h1>{{ course }}</h1>
+    <h3>{{ raceTitle }}</h3>
+    <p>{{ intro }}</p>
+  -->
+
+    <div *ngFor="let race of races" class="race-block">
+      <h3>{{ race.race_number }} {{ race.name }}</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Market</th>
+            <th>Boylesports</th>
+            <th>Paddy Power</th>
+            <th>Bet365</th>
+            <th>Best</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of race.rows">
+          <td>{{ row.market }}</td>
+
+          <td>{{ row.boylesports }}</td>
+          <td>{{ row.paddyPower }}</td>
+          <td>{{ row.bet365 }}</td>
+
+          <td>
+            <span class="badge badge-success">{{ row.best }}</span>
+          </td>
+        </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+    <p *ngIf="!races || !races.length">Loading…</p>
+  </div>
+</div>
